@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="bstack-suite" parallel="tests" thread-count="2">
+  <test name="Regression">
+    <classes>
+      <class name="tests.LoginTest"/>
+      <class name="tests.AddToCartTest"/>
+      <class name="tests.CheckoutTest"/>
+    </classes>
+  </test>
+</suite>

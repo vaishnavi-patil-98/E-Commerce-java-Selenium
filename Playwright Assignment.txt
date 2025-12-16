@@ -1,0 +1,163 @@
+Assignment 1: Launch a Browser and Open a Website
+
+Task: Write a Playwright script to launch a browser, open a website, and take a screenshot.
+const { chromium } = require('@playwright/test');
+
+(async () => {
+    const browser = await chromium.launch({ headless: false }); 
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto('https://www.google.com');
+    await page.screenshot({ path: 'screenshot.png' });
+    await browser.close();
+})();
+
+Assignment 2: Automate Login and Verify Dashboard
+
+Task: Write a Playwright script to automate the login process and verify that a specific element is
+
+present on the dashboard after login.
+
+const { chromium } = require('@playwright/test');
+
+(async () => {
+    const browser = await chromium.launch({ headless: false });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto('https://example.com/login');
+    await page.fill('#username', 'yourUsername');
+    await page.fill('#password', 'yourPassword');
+    await page.click('#loginBtn');
+    await page.waitForSelector('#dashboardElement', { timeout: 5000 });
+    const isVisible = await page.isVisible('#dashboardElement');
+
+    if (isVisible) {
+        console.log("✅ Login successful and dashboard verified!");
+    } else {
+        console.log("❌ Dashboard element not found!");
+    }
+    await page.screenshot({ path: 'dashboard.png' });
+    await browser.close();
+})();
+
+Example With Demo Login Website
+
+const { chromium } = require('@playwright/test');
+
+(async () => {
+    const browser = await chromium.launch({ headless: false });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    await page.goto('https://www.saucedemo.com/');
+    await page.fill('#user-name', 'standard_user');
+    await page.fill('#password', 'secret_sauce');
+    await page.click('#login-button');
+    await page.waitForSelector('.title');
+    const loggedIn = await page.isVisible('.title');
+
+    if (loggedIn) {
+        console.log("✅ Login Verified: Dashboard loaded!");
+    } else {
+        console.log("❌ Dashboard verification failed!");
+    }
+
+    await page.screenshot({ path: 'dashboard.png' });
+
+    await browser.close();
+})();
+
+Assignment 3: Handle Popups and Alerts
+
+Task: Write a Playwright script to handle popups and alerts on a webpage.
+const { chromium } = require('@playwright/test');
+
+(async () => {
+    const browser = await chromium.launch({ headless: false });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto('https://demo.automationtesting.in/Alerts.html');
+    await page.click('button[onclick="alertbox()"]');
+
+    const simpleAlert = await page.waitForEvent('dialog');
+    console.log("Simple Alert Text: ", simpleAlert.message());
+    await simpleAlert.accept();
+
+    await page.click('a[href="#CancelTab"]');
+    await page.click('button[onclick="confirmbox()"]');
+
+    const confirmAlert = await page.waitForEvent('dialog');
+    console.log("Confirm Alert Text: ", confirmAlert.message());
+    await confirmAlert.dismiss(); // or accept()
+
+    await page.click('a[href="#Textbox"]');
+    await page.click('button[onclick="promptbox()"]');
+
+    const promptAlert = await page.waitForEvent('dialog');
+    console.log("Prompt Alert Text: ", promptAlert.message());
+    await promptAlert.accept('Playwright Test');  // Enter text
+
+    await page.screenshot({ path: 'alerts_handled.png' });
+
+    await browser.close();
+})();
+
+Assignment 4 : Upload a File
+
+Task: Write a Playwright script to upload a file using a file input element on a webpage.
+
+const { chromium } = require('@playwright/test');
+const path = require('path');
+
+(async () => {
+    const browser = await chromium.launch({ headless: false });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    // Navigate to demo file upload website
+    await page.goto('https://demoqa.com/upload-download');
+
+    // File path to upload
+    const filePath = path.join(__dirname, 'vaishnaviResume.txt');   // your file
+
+    // Upload file
+    await page.setInputFiles('#uploadFile', filePath);
+
+    // Wait for the uploaded file path to be displayed
+    await page.waitForSelector('#uploadedFilePath');
+
+    const uploadedText = await page.textContent('#uploadedFilePath');
+    console.log("Uploaded File Display Text:", uploadedText);
+
+    // Take screenshot after upload
+    await page.screenshot({ path: 'OviPhoto.png' });
+
+    await browser.close();
+})();
+
+Assignment 5 : Check for hyperlink Count on a Page
+
+Task: Write a Playwright script to count the number of hyperlinks on a page.
+
+const { chromium } = require("@playwright/test");
+
+(async () => {
+    const browser = await chromium.launch({ headless: false });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    // Navigate to website
+    await page.goto("https://www.wikipedia.org/");
+
+    // Count hyperlinks
+    const links = await page.$$eval("a", allLinks => allLinks.length);
+
+    console.log("Total number of hyperlinks on the page:", links);
+
+    // Close browser
+    await browser.close();
+})();
+
+
+
+
